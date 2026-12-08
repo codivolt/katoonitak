@@ -1,0 +1,569 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-messiri), var(--font-plex-arabic), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* سطوح تیره: مشکی با ته‌رنگ بنفش */
+  --color-ink-950: #07060d;
+  --color-ink-900: #0b0913;
+  --color-ink-800: #110e1c;
+  --color-ink-700: #171328;
+  --color-ink-600: #1e1934;
+
+  /* مقیاس stone معکوس شده تا کل سایت روی پس‌زمینه مشکی خوانا باشد */
+  --color-stone-50: #0a0811;
+  --color-stone-100: #100c19;
+  --color-stone-200: #1c1727;
+  --color-stone-300: #2b253a;
+  --color-stone-400: #8f8899;
+  --color-stone-500: #aaa3b4;
+  --color-stone-600: #c6bfd1;
+  --color-stone-700: #ded8e7;
+  --color-stone-800: #f0ecf5;
+  --color-stone-900: #f8f5fb;
+  --color-stone-950: #ffffff;
+
+  /* رنگ اصلی برند: آیریس / بنفش روشن */
+  --color-brand-50: #150f2b;
+  --color-brand-100: #1c1438;
+  --color-brand-200: #271c4d;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #ddd6fe;
+  --color-brand-900: #ede9fe;
+  --color-brand-950: #f5f3ff;
+
+  /* پالت مکمل: یاسی، صدفی و شامپاین */
+  --color-splash-cyan: #a5b4fc;
+  --color-splash-yellow: #e9dcc2;
+  --color-splash-lime: #c4b5fd;
+  --color-splash-violet: #8b5cf6;
+  --color-splash-orange: #d8b4fe;
+  --color-splash-red: #f87171;
+  --color-splash-pink: #f0abfc;
+  --color-cream: #f4f1ea;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    background-image:
+      radial-gradient(58rem 34rem at 88% -10%, rgb(139 92 246 / 0.18), transparent 68%),
+      radial-gradient(46rem 30rem at -8% 6%, rgb(165 180 252 / 0.10), transparent 70%),
+      radial-gradient(52rem 32rem at 50% 112%, rgb(216 180 254 / 0.12), transparent 70%),
+      radial-gradient(38rem 24rem at 76% 106%, rgb(233 220 194 / 0.05), transparent 72%);
+    background-attachment: fixed;
+    color: var(--color-stone-600);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: var(--color-ink-950);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-stone-300) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-stone-300);
+    border-radius: 3px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-stone-400);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .card-surface {
+    border-radius: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background-color: var(--color-ink-800);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* پاشش رنگ‌های لوگو روی سطوح تیره */
+  .splash-field {
+    background-image:
+      radial-gradient(38% 46% at 86% 2%, rgb(139 92 246 / 0.26), transparent 66%),
+      radial-gradient(32% 40% at 68% 96%, rgb(216 180 254 / 0.18), transparent 68%),
+      radial-gradient(34% 44% at 10% 4%, rgb(165 180 252 / 0.18), transparent 70%),
+      radial-gradient(30% 38% at 4% 82%, rgb(244 171 252 / 0.14), transparent 70%),
+      radial-gradient(24% 30% at 44% 40%, rgb(196 181 253 / 0.12), transparent 72%),
+      radial-gradient(26% 32% at 62% 30%, rgb(233 220 194 / 0.06), transparent 74%);
+  }
+
+  .text-splash {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-950) 0%,
+      var(--color-splash-yellow) 20%,
+      var(--color-splash-cyan) 44%,
+      var(--color-splash-orange) 68%,
+      var(--color-brand-400) 96%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .splash-rule {
+    height: 3px;
+    border-radius: 999px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-brand-500),
+      var(--color-splash-cyan) 18%,
+      var(--color-splash-yellow) 38%,
+      var(--color-splash-orange) 58%,
+      var(--color-brand-400) 78%,
+      var(--color-splash-violet) 100%
+    );
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-synthesis-weight: none;
+    letter-spacing: 0;
+  }
+}
+
+@layer utilities {
+  /* سطح کارت‌ها: کلاس‌های bg-white سایت روی تم تیره نگاشت می‌شوند */
+  html .bg-white {
+    background-color: var(--color-ink-800);
+  }
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+    filter: blur(8px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes modal-sheet-in {
+  0% {
+    opacity: 0.4;
+    transform: translateY(100%);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-pop-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    filter: blur(4px);
+  }
+}
+
+@keyframes modal-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes modal-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  .modal-backdrop-in {
+    animation: modal-fade-in 0.3s ease-out both;
+  }
+
+  .modal-backdrop-out {
+    animation: modal-fade-out 0.28s ease-in both;
+  }
+
+  @keyframes modal-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .modal-panel-in {
+    animation: modal-pop-in 0.46s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+    transform-origin: center bottom;
+  }
+
+  .modal-panel-out {
+    animation: modal-pop-out 0.26s cubic-bezier(0.4, 0, 1, 1) both;
+    transform-origin: center bottom;
+    pointer-events: none;
+  }
+
+  .modal-panel-in > * {
+    animation: modal-content-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .modal-panel-in > :nth-child(1) {
+    animation-delay: 0.04s;
+  }
+
+  .modal-panel-in > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .modal-panel-in > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .modal-panel-in > :nth-child(n + 4) {
+    animation-delay: 0.16s;
+  }
+
+  @media (max-width: 639px) {
+    .modal-panel-in {
+      animation: modal-sheet-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: center top;
+    }
+
+    .modal-panel-out {
+      animation: modal-sheet-out 0.3s cubic-bezier(0.4, 0, 0.6, 1) both;
+      transform-origin: center top;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal-backdrop-in,
+    .modal-backdrop-out,
+    .modal-panel-in,
+    .modal-panel-out,
+    .modal-panel-in > * {
+      animation-duration: 0.01ms;
+      animation-delay: 0s;
+    }
+  }
+}
+
+/* اسلایدر برند: پاشش، مدار چرخان و نوار پیشرفت */
+@keyframes slider-sweep {
+  0% {
+    transform: translateX(-70%) skewX(-16deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(340%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes slider-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slider-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slider-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, -16px, 0) scale(1.1);
+  }
+}
+
+@keyframes slider-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@layer components {
+  .slider-sweep {
+    animation: slider-sweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .slider-rise > * {
+    animation: slider-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .slider-rise > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .slider-rise > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .slider-rise > :nth-child(4) {
+    animation-delay: 0.18s;
+  }
+
+  .slider-orbit {
+    animation: slider-orbit 22s linear infinite;
+  }
+
+  .slider-float {
+    animation: slider-float 9s ease-in-out infinite;
+  }
+
+  .slider-progress {
+    transform-origin: right center;
+    animation: slider-progress 6s linear both;
+  }
+
+  .brand-strip-orbit {
+    animation: slider-orbit 26s linear infinite;
+  }
+
+  .slider-orbit-reverse {
+    animation: slider-orbit 34s linear infinite reverse;
+  }
+
+  .slider-sheen {
+    background-image: linear-gradient(
+      100deg,
+      transparent 28%,
+      rgb(255 255 255 / 0.16) 46%,
+      rgb(255 212 59 / 0.1) 54%,
+      transparent 70%
+    );
+    background-size: 260% 100%;
+    animation: slider-sheen 2.2s ease-out both;
+  }
+
+  /* پاشش رنگ لوگو در نوار برند */
+  .splash-cluster {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 2.6rem;
+    height: 1.9rem;
+    filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.08));
+  }
+
+  .splash-cluster > span {
+    position: absolute;
+    display: block;
+  }
+
+  .splash-cluster > :nth-child(1) {
+    left: 0;
+    top: 0.15rem;
+    width: 1.1rem;
+    height: 0.95rem;
+    border-radius: 66% 34% 48% 52% / 58% 44% 56% 42%;
+    transform: rotate(-18deg);
+  }
+
+  .splash-cluster > :nth-child(2) {
+    left: 0.85rem;
+    top: 0.62rem;
+    width: 0.8rem;
+    height: 0.7rem;
+    border-radius: 40% 60% 35% 65% / 55% 42% 58% 45%;
+    transform: rotate(16deg);
+  }
+
+  .splash-cluster > :nth-child(3) {
+    left: 1.55rem;
+    top: 0.05rem;
+    width: 1rem;
+    height: 0.85rem;
+    border-radius: 52% 48% 66% 34% / 46% 62% 38% 54%;
+    transform: rotate(-8deg);
+  }
+
+  .splash-cluster > :nth-child(4) {
+    left: 2rem;
+    top: 1.05rem;
+    width: 0.5rem;
+    height: 0.45rem;
+    border-radius: 50%;
+  }
+
+  .splash-cluster > :nth-child(5) {
+    left: 0.5rem;
+    top: 1.3rem;
+    width: 0.34rem;
+    height: 0.3rem;
+    border-radius: 50%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slider-sweep,
+    .slider-rise > *,
+    .slider-orbit,
+    .slider-orbit-reverse,
+    .slider-float,
+    .slider-progress,
+    .slider-sheen,
+    .brand-strip-orbit {
+      animation: none;
+    }
+  }
+}
+
+@keyframes slider-sheen {
+  0% {
+    background-position: 130% 0;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -70% 0;
+    opacity: 0;
+  }
+}
+
+/* نوار متحرک برند */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+}
